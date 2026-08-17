@@ -1,18 +1,15 @@
 #!/usr/bin/env pwsh
 param (
 	# The name of the task to invoke.
-	[Parameter(Position = 0)]
+	[Parameter(Position = 1)]
 	[ArgumentCompleter({
-		param ($commandName, $parameterName, $wordToComplete)
-		(Get-Item "$PSScriptRoot/tool/$wordToComplete*.ps1").BaseName
+		param ([string] $commandName, [string] $parameterName, [string] $wordToComplete)
+		(Get-Item "$PSScriptRoot/Scripts/$wordToComplete*.ps1").BaseName
 	})]
-	[string] $Command = "Default",
-
-	# Value indicating whether to enable the release configuration.
-	[switch] $Release
+	[ValidateScript({ Test-Path "$PSScriptRoot/Scripts/$_.ps1" -PathType Leaf }, ErrorMessage = "The specified command does not exist.")]
+	[string] $Command = "Default"
 )
 
 $ErrorActionPreference = "Stop"
 $PSNativeCommandUseErrorActionPreference = $true
-Set-StrictMode -Version Latest
-& "$PSScriptRoot/tool/$Command.ps1"
+& "$PSScriptRoot/Scripts/$Command.ps1"

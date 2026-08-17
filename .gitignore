@@ -1,7 +1,6 @@
 /**/*.user
 /.idea/
 /.vs/
-/bin/*
-!/bin/Belin.SetupAnt.dll
 /*/obj/
-/var/
+/Binaries/
+/Temp/

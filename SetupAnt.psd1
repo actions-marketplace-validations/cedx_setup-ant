@@ -1,8 +1,8 @@
 @{
 	DefaultCommandPrefix = "Ant"
-	ModuleVersion = "6.0.0"
+	ModuleVersion = "6.3.0"
 	PowerShellVersion = "7.4"
-	RootModule = "bin/Belin.SetupAnt.dll"
+	RootModule = "Sources/Main.psm1"
 
 	Author = "Cédric Belin <cedx@outlook.com>"
 	CompanyName = "Cedric-Belin.fr"
@@ -11,10 +11,10 @@
 	GUID = "30b52520-21cd-44c4-aa11-b1f0dc085686"
 
 	AliasesToExport = @()
-	FunctionsToExport = @()
+	CmdletsToExport = @()
 	VariablesToExport = @()
 
-	CmdletsToExport = @(
+	FunctionsToExport = @(
 		"Find-Release"
 		"Get-Release"
 		"Install-Release"
@@ -24,9 +24,9 @@
 
 	PrivateData = @{
 		PSData = @{
-			LicenseUri = "https://github.com/cedx/setup-ant/blob/main/License.md"
-			ProjectUri = "https://github.com/cedx/setup-ant"
-			ReleaseNotes = "https://github.com/cedx/setup-ant/releases"
+			LicenseUri = "https://github.com/CedX/SetupAnt/blob/main/License.md"
+			ProjectUri = "https://github.com/CedX/SetupAnt"
+			ReleaseNotes = "https://github.com/CedX/SetupAnt/releases"
 			Tags = "actions", "ant", "ci", "ivy", "java"
 		}
 	}
