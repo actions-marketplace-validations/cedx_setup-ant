@@ -1,35 +1,26 @@
 using namespace System.Diagnostics.CodeAnalysis
-using module ../Sources/Release.psm1
-using module ../Sources/Setup.psm1
+using module ../SetupAnt.psd1
 
 <#
 .SYNOPSIS
-	Tests the features of the `Setup` class.
+	Tests the features of the `Install-Release` class.
 #>
-Describe "Setup" {
+Describe "Install-Release" {
 	BeforeAll {
-		[SuppressMessage("PSUseDeclaredVarsMoreThanAssignments", "latestRelease")]
-		$latestRelease = [Release]::Latest()
+		if (-not (Test-Path Env:GITHUB_ENV)) { $Env:GITHUB_ENV = Join-Path Temp GitHub-Env.txt }
+		if (-not (Test-Path Env:GITHUB_PATH)) { $Env:GITHUB_PATH = Join-Path Temp GitHub-Path.txt }
 
-		if (-not (Test-Path Env:GITHUB_ENV)) { $Env:GITHUB_ENV = Join-Path var GitHub-Env.txt }
-		if (-not (Test-Path Env:GITHUB_PATH)) { $Env:GITHUB_PATH = Join-Path var GitHub-Path.txt }
+		[SuppressMessage("PSUseDeclaredVarsMoreThanAssignments", "path")]
+		$path = Install-AntRelease "latest" -OptionalTasks
 	}
 
-	Context "Download" {
-		It "should properly download and extract Apache Ant" {
-			$path = [Setup]::new($latestRelease).Download($true)
-			Should-BeTrue (Join-Path $path "bin/$($IsWindows ? "ant.cmd" : "ant")" | Test-Path)
-
-			$jars = Get-ChildItem (Join-Path $path lib) -File -Filter *.jar
-			Should-Be 1 $jars.Where{ $_.BaseName.StartsWith("ivy-") }.Count
-		}
+	It "should properly download and extract Apache Ant" {
+		Join-Path "$path/bin" ($IsWindows ? "ant.cmd" : "ant") | Test-Path | Should-BeTrue
+		Get-ChildItem (Join-Path $path lib) -File -Filter *.jar | Where-Object { $_.BaseName.StartsWith("ivy-") } | Should-BeCollection -Count 1
 	}
 
-	Context "Install" {
-		It "should add the Ant directory to the PATH environment variable" {
-			$path = [Setup]::new($latestRelease).Install($false)
-			Should-BeString $path $Env:ANT_HOME -CaseSensitive
-			Should-BeLikeString "*$path*" $Env:PATH -CaseSensitive
-		}
+	It "should add the Ant directory to the PATH environment variable" {
+		$Env:ANT_HOME | Should-BeString $path -CaseSensitive
+		$Env:PATH | Should-BeLikeString "*$path*" -CaseSensitive
 	}
 }

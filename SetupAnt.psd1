@@ -1,8 +1,8 @@
 @{
 	DefaultCommandPrefix = "Ant"
-	ModuleVersion = "6.3.0"
-	PowerShellVersion = "7.4"
-	RootModule = "Sources/Main.psm1"
+	ModuleVersion = "2026.10.0"
+	PowerShellVersion = "7.6"
+	RootModule = "Binaries/Belin.SetupAnt.dll"
 
 	Author = "Cédric Belin <cedx@outlook.com>"
 	CompanyName = "Cedric-Belin.fr"
@@ -11,11 +11,13 @@
 	GUID = "30b52520-21cd-44c4-aa11-b1f0dc085686"
 
 	AliasesToExport = @()
-	CmdletsToExport = @()
+	FunctionsToExport = @()
+	RequiredAssemblies = , "Binaries/FSharp.Core.dll"
 	VariablesToExport = @()
 
-	FunctionsToExport = @(
+	CmdletsToExport = @(
 		"Find-Release"
+		"Get-LatestRelease"
 		"Get-Release"
 		"Install-Release"
 		"New-Release"

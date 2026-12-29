@@ -1,5 +1,19 @@
 # Changelog
 
+## Version [2026.10.0](https://github.com/CedX/SetupAnt/compare/v7.1.0...v2026.10.0)
+- Ported the cmdlets to [F#](https://learn.microsoft.com/en-us/dotnet/fsharp).
+- Added the `Get-LatestRelease` cmdlet.
+- Switched to a year-based versioning.
+
+## Version [7.1.0](https://github.com/CedX/SetupAnt/compare/v7.0.0...v7.1.0)
+- Added [Ant](https://ant.apache.org) 1.10.18 to the supported releases.
+
+## Version [7.0.0](https://github.com/CedX/SetupAnt/compare/v6.3.0...v7.0.0)
+- Breaking change: raised the required [PowerShell](https://learn.microsoft.com/en-us/powershell) version.
+- Breaking change: renamed the action repository to `CedX/SetupAnt`.
+- Restored the module's `DefaultCommandPrefix`.
+- Optimized the packaging.
+
 ## Version [6.3.0](https://github.com/CedX/SetupAnt/compare/v6.2.0...v6.3.0)
 - Removed the module's `DefaultCommandPrefix` in favor of a hard-coded command prefix.
 

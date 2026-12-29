@@ -1,4 +1,4 @@
-name: continuous-integration
+name: ContinuousIntegration
 on: push
 
 defaults:
@@ -6,11 +6,15 @@ defaults:
     shell: pwsh
 
 jobs:
-  test:
+  Test:
     runs-on: windows-latest
     steps:
       - name: Fetch sources
         uses: actions/checkout@v7
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11
       - name: Set up PowerShell
         run: |
           Invoke-WebRequest "https://aka.ms/install-powershell.ps1" -OutFile Install-PowerShell.ps1
@@ -20,7 +24,7 @@ jobs:
         run: ./Invoke.ps1 Install
       - name: Run tests
         run: ./Invoke.ps1 Test
-  invoke:
+  Invoke:
     needs: test
     runs-on: ${{matrix.platform}}
     strategy:

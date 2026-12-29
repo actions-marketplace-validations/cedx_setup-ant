@@ -1,14 +1,35 @@
 #!/usr/bin/env pwsh
-using module ./SetupAnt.psd1
+param (
+	# The command to invoke.
+	[Parameter(Mandatory, Position = 1)]
+	[ArgumentCompleter({
+		param ([string] $commandName, [string] $parameterName, [string] $wordToComplete)
+		$module = Import-PowerShellDataFile "$PSScriptRoot/SetupAnt.psd1"
+		$cmdlets = $module.CmdletsToExport + $module.FunctionsToExport
+		$cmdlets -like "$wordToComplete*" -replace "^([^-]+)-", "`$1-$($module.DefaultCommandPrefix)"
+	})]
+	[ValidateScript({
+		$module = Import-PowerShellDataFile "$PSScriptRoot/SetupAnt.psd1"
+		$cmdlets = $module.CmdletsToExport + $module.FunctionsToExport
+		$cmdlets -contains ($_ -replace "^([^-]+)-$($module.DefaultCommandPrefix)", "`$1-")
+	}, ErrorMessage = "The specified command does not exist.")]
+	[string] $Command,
 
-$ErrorActionPreference = "Stop"
-$PSNativeCommandUseErrorActionPreference = $true
+	# The command arguments.
+	[Parameter(ValueFromRemainingArguments)]
+	[string[]] $Arguments = @()
+)
 
-$release = Find-AntRelease ($Env:SETUP_ANT_VERSION ? $Env:SETUP_ANT_VERSION : "Latest")
-if (-not $release) { throw "No release matches the specified version constraint." }
+$scriptBlock = {
+	param ([string] $scriptRoot, [string] $command, [string[]] $arguments)
 
-$optionalTasks = $Env:SETUP_ANT_OPTIONAL_TASKS -eq "true"
-$path = Install-AntRelease -InputObject $release -OptionalTasks:$optionalTasks
+	$ErrorActionPreference = "Stop"
+	$InformationPreference = "Continue"
+	$PSNativeCommandUseErrorActionPreference = $true
 
-$installed = $optionalTasks ? "installed with optional tasks" : "installed"
-"Apache Ant $($release.Version) successfully $installed in ""$path""."
+	Import-Module "$scriptRoot/SetupAnt.psd1"
+	$argumentList = $arguments | ForEach-Object { $_ -like "* *" ? "'$_'" : $_ }
+	Invoke-Expression "$command $($argumentList -join " ")"
+}
+
+pwsh -Command $scriptBlock -args $PSScriptRoot, $Command, $Arguments

@@ -1,5 +1,7 @@
 using module PSScriptAnalyzer
+using module ./Tools.psm1
 
-"Performing the static analysis of source code..."
-$PSScriptRoot, "Sources", "Tests" | Invoke-ScriptAnalyzer -Recurse
-Test-ModuleManifest SetupAnt.psd1 | Out-Null
+Write-Information "Performing the static analysis of source code..."
+dotnet fsharplint lint --lint-config Configuration/FSharpLint.json (Get-Solution)
+$PSScriptRoot, "Tests" | Invoke-ScriptAnalyzer -Recurse
+Test-ModuleManifest (Get-Manifest) | Out-Null

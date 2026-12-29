@@ -3,7 +3,7 @@ Set up a specific version of [Apache Ant](https://ant.apache.org):
 
 ```yaml
 jobs:
-  test:
+  Test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -11,9 +11,9 @@ jobs:
         with:
           distribution: temurin
           java-version: 25
-      - uses: CedX/SetupAnt@v6
+      - uses: CedX/SetupAnt@v2026
         with:
           optional-tasks: true
-          version: =1.10.17
+          version: =1.10.18
       - run: ant -version
 ```

@@ -2,11 +2,12 @@
 	"version": "0.2.0",
 	"configurations": [
 		{
-			"name": "Script",
-			"type": "PowerShell",
+			"name": "Cmdlets",
+			"type": "coreclr",
 			"request": "launch",
-			"script": "${workspaceFolder}/Debug.ps1",
-			"createTemporaryIntegratedConsole": true
+			"preLaunchTask": "Build",
+			"program": "pwsh",
+			"args": ["-NoExit", "-NoProfile", "-Command", "Import-Module ${workspaceFolder}${/}SetupAnt.psd1"]
 		}
 	]
 }
